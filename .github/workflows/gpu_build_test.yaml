@@ -1,0 +1,23 @@
+name: "GPU DACE backend model run"
+
+on:
+  # Sundays @ midnight
+  schedule:
+    - cron: '0 0 * * 0'
+  push:
+
+jobs:
+  pace_orch_build:
+    runs-on: [self-hosted, pw-platform, gpu]
+    steps:
+      - name: Checkout pace
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Build Pace & Run
+        run: |
+          srun --nodes 1 --parition gpu -t 60 \
+            bash -c "source setup-env.sh && \
+                     pip install -e . && \
+                     mpirun --map-by :OVERSUBSCRIBE -n 6 python -m pace.run examples/configs/baroclinic_c12.yaml"
