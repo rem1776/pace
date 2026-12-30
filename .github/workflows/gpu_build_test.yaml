@@ -17,7 +17,7 @@ jobs:
 
       - name: Build Pace & Run
         run: |
-          srun --nodes 1 --parition gpu -t 60 \
-            bash -c "source setup-env.sh && \
+          srun --nodes 1 --partition gpu -t 60 \
+            bash -c "source /contrib/pace/setup-env.sh && \
                      pip install -e . && \
                      mpirun --map-by :OVERSUBSCRIBE -n 6 python -m pace.run examples/configs/baroclinic_c12.yaml"
